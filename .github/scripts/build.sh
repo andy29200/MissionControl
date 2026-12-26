@@ -22,8 +22,9 @@ config=dist/config/MissionControl/missioncontrol.ini
 tr -d '\r' < mc_mitm/config.ini | sed \
     -e 's/^;enable=false$/enable=true/' \
     -e 's/^;radio_cycle=false$/radio_cycle=true/' \
+    -e 's/^;auto_connect=false$/auto_connect=true/' \
     -e 's/^;match_button_labels=false$/match_button_labels=true/' > "$config"
-for option in enable radio_cycle match_button_labels; do
+for option in enable radio_cycle auto_connect match_button_labels; do
     grep -qx "$option=true" "$config" || { echo "option $option not found in config.ini"; exit 1; }
 done
 

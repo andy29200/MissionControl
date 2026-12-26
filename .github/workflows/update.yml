@@ -74,7 +74,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.merge.outputs.tag }}
         run: |
-          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/$BRANCH"
+          # Nothing to push when no new release was merged; the branch may have moved on during the build
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] || \
+            git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/$BRANCH"
           cat > notes.md <<NOTES
           **Built automatically and never tried on a console.** Keep your previous zip and back up the SD card first.
 
