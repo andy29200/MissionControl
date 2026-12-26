@@ -204,7 +204,13 @@ namespace ams::ble {
                     continue;
                 }
 
-                if ((notify.type == GattNotifyType_Notification) && IsUuid16(notify.char_uuid, GattCharReport)) {
+                // Rumble is the only characteristic written, several times a second: its results are of no interest
+                // here, and logging them would put SD card writes in front of the input reports
+                if (notify.op_type == GattNotifyType_WriteCharacteristic) {
+                    continue;
+                }
+
+                if ((notify.op_type == GattNotifyType_Notification) && IsUuid16(notify.char_uuid, GattCharReport)) {
                     const size_t size = std::min<size_t>(notify.size, sizeof(notify.data));
                     std::shared_ptr<controller::XboxOneBleController> controller;
                     bool parked;

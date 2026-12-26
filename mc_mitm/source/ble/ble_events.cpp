@@ -135,7 +135,10 @@ namespace ams::ble::events {
             auto &connection = info->client_connection;
             const bool connected = (connection.result == 0) && (connection.status == BleConnectionStatus_Connected);
 
-            if (g_have_target && AddressEqual(connection.address, g_target) && !connected) {
+            // A reset of the whole LE stack is reported once, with neither a connection id nor an address
+            const bool stack_reset = (connection.conn_id == InvalidConnId) && (g_conn_id != InvalidConnId) && AddressEqual(connection.address, bluetooth::Address{});
+
+            if (g_have_target && !connected && (stack_reset || AddressEqual(connection.address, g_target))) {
                 g_disconnected = true;
                 g_disconnect_reason = connection.reason;
             }
@@ -525,7 +528,7 @@ namespace ams::ble::events {
                 auto &notify = info.client_notify;
                 char chr[0x40];
                 FormatUuid(notify.char_uuid, chr, sizeof(chr));
-                log::Write("evt ClientNotify result=%u conn_id=%u type=%u char=%s size=%u", notify.result, notify.conn_id, notify.type, chr, notify.size);
+                log::Write("evt ClientNotify result=%u conn_id=%u type=%u char=%s size=%u", notify.result, notify.conn_id, notify.op_type, chr, notify.size);
                 break;
             }
             case BtdrvBleEventType_ClientCacheSave:
