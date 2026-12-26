@@ -45,7 +45,8 @@ namespace ams::mitm {
                 .enable = false,
                 .log = false,
                 .radio_cycle = false,
-                .auto_connect = false
+                .auto_connect = false,
+                .match_button_labels = false
             }
         };
 
@@ -132,6 +133,8 @@ namespace ams::mitm {
                     ParseBoolean(value, &config->ble.radio_cycle);
                 } else if (strcasecmp(name, "auto_connect") == 0) {
                     ParseBoolean(value, &config->ble.auto_connect);
+                } else if (strcasecmp(name, "match_button_labels") == 0) {
+                    ParseBoolean(value, &config->ble.match_button_labels);
                 }
             } else {
                 return 0;

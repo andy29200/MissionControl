@@ -15,6 +15,7 @@
  */
 #include "xbox_one_ble_controller.hpp"
 #include "../ble/ble_events.hpp"
+#include "../mcmitm_config.hpp"
 #include <stratosphere.hpp>
 
 namespace ams::controller {
@@ -71,6 +72,14 @@ namespace ams::controller {
             const u8 *buttons = reinterpret_cast<const u8 *>(&xbox_report->input0x01.buttons);
             m_buttons.Assign(SwitchButton::Minus,   (buttons[1] & 0x04) != 0);
             m_buttons.Assign(SwitchButton::Capture, (buttons[2] & 0x01) != 0);
+
+            // The base class maps face buttons by position; go by the letters printed on them if asked to
+            if (mitm::GetGlobalConfig()->ble.match_button_labels) {
+                m_buttons.Assign(SwitchButton::A, xbox_report->input0x01.buttons.A);
+                m_buttons.Assign(SwitchButton::B, xbox_report->input0x01.buttons.B);
+                m_buttons.Assign(SwitchButton::X, xbox_report->input0x01.buttons.X);
+                m_buttons.Assign(SwitchButton::Y, xbox_report->input0x01.buttons.Y);
+            }
         }
     }
 
