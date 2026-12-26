@@ -14,6 +14,11 @@
 
 Use controllers from other consoles natively on your Nintendo Switch via Bluetooth. No dongles or other external hardware neccessary.
 
+> [!WARNING]
+> **Unofficial, experimental fork** of [ndeadly/MissionControl](https://github.com/ndeadly/MissionControl). It adds Bluetooth LE support for Xbox controllers on firmware 5.x to v0.16.2, and has only been tried with one Xbox One S controller (model 1708) on one console (firmware 23.5.0, Atmosphère 1.12.3, emuMMC).
+>
+> The Bluetooth LE code is based on the work of [ferrolho](https://github.com/ndeadly/MissionControl/pull/1148), with changes from [ferrolho/MissionControl#1](https://github.com/ferrolho/MissionControl/pull/1) and parts adapted from [arkseal](https://github.com/ndeadly/MissionControl/pull/1179). It was written with the help of AI tools. Please don't report problems with this fork to ndeadly.
+
 ### Features
 
 * Supports all Switch firmware versions.
@@ -113,6 +118,8 @@ Pairing a controller again after it has been switched off needs `radio_cycle=tru
 With `auto_connect=true`, Mission Control remembers the last controller and keeps looking for it in short bursts whenever no controller is connected, so that holding its sync button anywhere (HOME menu, in a game) connects it within about ten seconds, without opening the Controllers screen. The first pairing of a controller still happens from *Change Grip/Order*.
 
 A connected controller is disconnected when the console goes to sleep and switches itself off shortly after, so it does not wake the console. On the *Change Grip/Order* screen it behaves like any other controller: it is withdrawn when the screen opens and comes back on LB+RB (or on any button once the screen is closed).
+
+Set `match_button_labels=true` in the `[ble]` section to have A, B, X and Y act as the Switch buttons with the same letter rather than the ones in the same position.
 
 The `[ble]` section also offers a `log` option that writes what the BLE host is doing to `/config/MissionControl/ble.log`, which is useful when reporting problems.
 
